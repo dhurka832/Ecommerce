@@ -1,10 +1,11 @@
 django
+djangorestframework
 django-crispy-forms
 crispy-bootstrap5
 stripe
 python-dotenv
-pillow 
-
-
-
-
+pillow
+langchain
+langchain-core
+langchain-google-genai
+langgraph
