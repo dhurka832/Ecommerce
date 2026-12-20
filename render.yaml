@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: luxe-ecommerce
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate --noinput && python manage.py seed_store && gunicorn ecommerce.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.11
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
