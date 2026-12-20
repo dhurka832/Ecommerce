@@ -1,4 +1,4 @@
-# 🛍️ LUXE — Full-Stack AI E-Commerce Platform & Agentic Shopping Assistant
+# 🛍️ LUXE STORE — Full-Stack AI E-Commerce Platform & Agentic Shopping Assistant
 
 A full-stack e-commerce web platform built with **Django 5 & Django REST Framework**, **React.js (Vite + React Router)**, **LangGraph + LangChain (Google Gemini / OpenAI)** AI Shopping Concierge, and **Stripe Payment** integration.
 
@@ -19,6 +19,44 @@ A full-stack e-commerce web platform built with **Django 5 & Django REST Framewo
 - **Order History & Authentication:** Session-based registration, sign-in, logout, and CSRF protection (`CSRF_TRUSTED_ORIGINS` configured for both Django and Vite dev server).
 
 ---
+
+## Screenshots 
+
+### Banner Page
+<img width="1920" height="1020" alt="banner" src="https://github.com/user-attachments/assets/656f6d0f-2715-454f-914d-feba778994e3" />
+
+### All Products
+<img width="1920" height="1020" alt="all_products" src="https://github.com/user-attachments/assets/a6d47d6e-dfcd-4dc0-940d-1a8b3dd027da" />
+
+### Ecommerce Agent - Show and Filter Products
+<img width="1920" height="1020" alt="ecommerce_agent" src="https://github.com/user-attachments/assets/6cedfe89-f162-45ed-a9e6-9f863a608f0c" />
+
+### Ecommerce Agent - Add Cart
+<img width="1920" height="1020" alt="ecommerce_agent(2)" src="https://github.com/user-attachments/assets/11b6ca8e-34f7-484b-aa1d-5c75a73b8e42" />
+
+### Ecommerce Agent - Order Details
+<img width="1920" height="1020" alt="ecommerce_agent(3)" src="https://github.com/user-attachments/assets/de9cb875-eb99-4c96-9dae-6675c10f3219" />
+
+### Cart Page
+<img width="1920" height="1020" alt="cart" src="https://github.com/user-attachments/assets/8aa21291-d60a-491c-8457-6b19fef02c13" />
+
+### Checkout Page
+<img width="1920" height="1020" alt="checkout" src="https://github.com/user-attachments/assets/d88f60df-250f-442f-aa9a-7bf3dc448dc8" />
+
+### Order Success
+<img width="1920" height="1020" alt="order_confirm" src="https://github.com/user-attachments/assets/64de6111-eedd-4b88-8f34-b6177f350e75" />
+
+### Orders History
+<img width="1920" height="1020" alt="orders" src="https://github.com/user-attachments/assets/14f9ba2e-8242-4a68-b5d7-e1dfa80ddc92" />
+
+### Wishlist Page
+<img width="1920" height="1020" alt="wishlist" src="https://github.com/user-attachments/assets/177428b3-b80c-4bd5-aab1-ed99bb0909ce" />
+
+### Login Page
+<img width="1920" height="1020" alt="login" src="https://github.com/user-attachments/assets/94cf98be-d03c-4fef-9fe5-c5a063e150f1" />
+
+### Register Page
+<img width="1920" height="1020" alt="register" src="https://github.com/user-attachments/assets/699533f0-7af8-409a-b51d-86e99ef8721b" />
 
 ## 🛠️ Tech Stack
 
