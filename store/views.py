@@ -1,4 +1,5 @@
 import json
+import logging
 from pathlib import Path
 
 from django.conf import settings
@@ -7,6 +8,8 @@ from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt, ensure_csrf_cookie
 
 from .agent import run_ecommerce_agent
+
+logger = logging.getLogger(__name__)
 
 
 @ensure_csrf_cookie
@@ -56,6 +59,7 @@ def chatbot_api(request):
             }
         )
     except Exception:
+        logger.exception("Chatbot agent failed for user_id=%s", user_id)
         return JsonResponse(
             {
                 "reply": "Sorry, I'm having trouble processing your request right now. Please try again."

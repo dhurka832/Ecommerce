@@ -275,6 +275,33 @@ class LangGraphAgentExecutionTests(TestCase):
         self.assertIn("Please confirm", turn["reply"])
         self.assertEqual(CartItem.objects.filter(cart__user=self.user).count(), 0)
 
+        # Ensure pending tool_calls are closed cleanly in checkpoint state (no dangling tool_calls)
+        state_msgs = graph.get_state({"configurable": {"thread_id": "test-approval-thread"}}).values["messages"]
+        self.assertEqual(state_msgs[-2].tool_call_id, "call_1")
+        self.assertIn("Please confirm", state_msgs[-1].content)
+
+    def test_human_approval_word_boundary_prevents_substring_bypass(self):
+        fake_llm = FakeToolCallingLLM(
+            responses=[
+                AIMessage(
+                    content="",
+                    tool_calls=[
+                        {"name": "add_to_cart", "args": {"product_identifier": "Adidas Cap", "quantity": 1}, "id": "call_sub"},
+                    ],
+                ),
+            ]
+        )
+        graph = build_agent_graph(llm=fake_llm, checkpointer=MemorySaver())
+        turn = run_ecommerce_agent(
+            message="Look at Adidas Cap and book it to my cart",
+            user_id=self.user.pk,
+            thread_id="test-substring-thread",
+            graph=graph,
+        )
+        self.assertEqual(turn["tools_used"], [])
+        self.assertIn("Please confirm", turn["reply"])
+        self.assertEqual(CartItem.objects.filter(cart__user=self.user).count(), 0)
+
 
 class ReactSPAAndAPIEndpointTests(TestCase):
     def setUp(self):
